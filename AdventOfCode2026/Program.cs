@@ -11,3 +11,4 @@ Console.CancelKeyPress += (_, e) =>
 
 await Day01.Run(userCancel.Token);
 await Day02.Run(userCancel.Token);
+await Day03.Run(userCancel.Token);
