@@ -32,11 +32,8 @@ public class Day01Test
     [Fact]
     public async Task Part1()
     {
-        // Arrange
-        var day01 = new Day01();
-
         // Act
-        var actual = await day01.Part1(
+        var actual = await Day01.Part1(
             new StringReader(exampleInput),
             TestContext.Current.CancellationToken
         );
@@ -48,11 +45,8 @@ public class Day01Test
     [Fact]
     public async Task Part2()
     {
-        // Arrange
-        var day01 = new Day01();
-
         // Act
-        var actual = await day01.Part2(
+        var actual = await Day01.Part2(
             new StringReader(exampleInput),
             TestContext.Current.CancellationToken
         );

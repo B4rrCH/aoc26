@@ -1,14 +1,12 @@
-using System.Buffers;
 using System.Diagnostics;
-using System.Runtime.CompilerServices;
 
 namespace AdventOfCode.Solutions;
 
-public class Day02 : ISolution
+public abstract class Day02 : ISolution
 {
     private const string Pattern = "roygbv";
 
-    public async Task<string> Part1(TextReader reader, CancellationToken cancellation)
+    public static async Task<string> Part1(TextReader reader, CancellationToken cancellation)
     {
         var steps = 0;
         var instructions = await reader
@@ -24,7 +22,7 @@ public class Day02 : ISolution
         return steps.ToString();
     }
 
-    public async Task<string> Part2(TextReader reader, CancellationToken cancellation)
+    public static async Task<string> Part2(TextReader reader, CancellationToken cancellation)
     {
         var instructionCounts = await reader
             .ReadCharsAsync()
@@ -80,35 +78,5 @@ public class Day02 : ISolution
         // -1 before mod, then +1 after, so the values are in the interval [1, Pattern.Length]
         var distance = (index2 - index1 - 1 + 2 * Pattern.Length) % Pattern.Length + 1;
         return distance;
-    }
-}
-
-file static class TextReadExtensions
-{
-    public static IAsyncEnumerable<char> ReadCharsAsync(this TextReader reader)
-    {
-        return Impl(reader);
-
-        static async IAsyncEnumerable<char> Impl(
-            TextReader reader,
-            [EnumeratorCancellation] CancellationToken cancellationToken = default
-        )
-        {
-            using var memoryOwner = MemoryPool<char>.Shared.Rent();
-            var buffer = memoryOwner.Memory;
-            while (true)
-            {
-                var read = await reader.ReadAsync(buffer, cancellationToken);
-                if (read == 0)
-                {
-                    yield break;
-                }
-
-                for (var i = 0; i < read; i++)
-                {
-                    yield return buffer.Span[i];
-                }
-            }
-        }
     }
 }

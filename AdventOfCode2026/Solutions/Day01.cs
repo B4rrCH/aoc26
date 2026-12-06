@@ -1,10 +1,8 @@
-using System.Runtime.InteropServices;
-
 namespace AdventOfCode.Solutions;
 
-public sealed class Day01 : ISolution
+public abstract class Day01 : ISolution
 {
-    public async Task<string> Part1(TextReader reader, CancellationToken cancellationToken)
+    public static async Task<string> Part1(TextReader reader, CancellationToken cancellationToken)
     {
         var idCounts = await CountIds(reader, cancellationToken);
         return idCounts
@@ -14,7 +12,7 @@ public sealed class Day01 : ISolution
             .ToString();
     }
 
-    public async Task<string> Part2(TextReader reader, CancellationToken cancellationToken)
+    public static async Task<string> Part2(TextReader reader, CancellationToken cancellationToken)
     {
         var idCounts = await CountIds(reader, cancellationToken);
         return idCounts

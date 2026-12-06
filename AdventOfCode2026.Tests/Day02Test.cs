@@ -12,11 +12,8 @@ public class Day02Test
     [MemberData(nameof(ExampleDataPart1))]
     public async Task Part1(string input, string expected)
     {
-        // Arrange
-        var day02 = new Day02();
-
         // Act
-        var actual = await day02.Part1(
+        var actual = await Day02.Part1(
             new StringReader(input),
             TestContext.Current.CancellationToken
         );
@@ -32,11 +29,8 @@ public class Day02Test
     [MemberData(nameof(ExampleDataPart2))]
     public async Task Part2(string input, string expected)
     {
-        // Arrange
-        var day02 = new Day02();
-
         // Act
-        var actual = await day02.Part2(
+        var actual = await Day02.Part2(
             new StringReader(input),
             TestContext.Current.CancellationToken
         );
