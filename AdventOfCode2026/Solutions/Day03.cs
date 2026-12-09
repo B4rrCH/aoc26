@@ -3,9 +3,9 @@ using System.Diagnostics;
 
 namespace AdventOfCode.Solutions;
 
-public abstract class Day03 : ISolution
+public abstract class Day03 : ISolution<int>
 {
-    public static async Task<string> Part1(TextReader reader, CancellationToken cancellation)
+    public static async Task<int> Part1(TextReader reader, CancellationToken cancellation)
     {
         var map = await reader
             .ReadLinesAsync()
@@ -46,10 +46,10 @@ public abstract class Day03 : ISolution
             }
         }
 
-        return squares.ToString();
+        return squares;
     }
 
-    public static async Task<string> Part2(TextReader reader, CancellationToken cancellation)
+    public static async Task<int> Part2(TextReader reader, CancellationToken cancellation)
     {
         var map = await reader
             .ReadLinesAsync()
@@ -99,6 +99,6 @@ public abstract class Day03 : ISolution
         }
 
         // We counted every square four times this way (0, 1), (1, 2), (2, 3) and (3, 0)
-        return (squares / 4).ToString();
+        return squares / 4;
     }
 }

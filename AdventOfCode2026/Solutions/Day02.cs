@@ -2,11 +2,11 @@ using System.Diagnostics;
 
 namespace AdventOfCode.Solutions;
 
-public abstract class Day02 : ISolution
+public abstract class Day02 : ISolution<int>
 {
     private const string Pattern = "roygbv";
 
-    public static async Task<string> Part1(TextReader reader, CancellationToken cancellation)
+    public static async Task<int> Part1(TextReader reader, CancellationToken cancellation)
     {
         var steps = 0;
         var instructions = await reader
@@ -19,10 +19,10 @@ public abstract class Day02 : ISolution
             Debug.WriteLine($"Moving {distanceToNext} steps to next {instruction}");
             steps += distanceToNext;
         }
-        return steps.ToString();
+        return steps;
     }
 
-    public static async Task<string> Part2(TextReader reader, CancellationToken cancellation)
+    public static async Task<int> Part2(TextReader reader, CancellationToken cancellation)
     {
         var instructionCounts = await reader
             .ReadCharsAsync()
@@ -47,7 +47,7 @@ public abstract class Day02 : ISolution
             steps += distance;
         }
 
-        return steps.ToString();
+        return steps;
 
         char RemoveBestInstruction(int currentIndex)
         {

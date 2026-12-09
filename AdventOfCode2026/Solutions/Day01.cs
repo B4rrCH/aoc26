@@ -1,25 +1,23 @@
 namespace AdventOfCode.Solutions;
 
-public abstract class Day01 : ISolution
+public abstract class Day01 : ISolution<int>
 {
-    public static async Task<string> Part1(TextReader reader, CancellationToken cancellationToken)
+    public static async Task<int> Part1(TextReader reader, CancellationToken cancellationToken)
     {
         var idCounts = await CountIds(reader, cancellationToken);
         return idCounts
             .OrderByDescending(x => x.Value)
             .Take(3)
-            .Aggregate(1, (product, kvp) => product * kvp.Key)
-            .ToString();
+            .Aggregate(1, (product, kvp) => product * kvp.Key);
     }
 
-    public static async Task<string> Part2(TextReader reader, CancellationToken cancellationToken)
+    public static async Task<int> Part2(TextReader reader, CancellationToken cancellationToken)
     {
         var idCounts = await CountIds(reader, cancellationToken);
         return idCounts
             .OrderBy(x => x.Value)
             .Take(3)
-            .Aggregate(1, (product, kvp) => product * kvp.Key)
-            .ToString();
+            .Aggregate(1, (product, kvp) => product * kvp.Key);
     }
 
     private static async Task<Dictionary<int, int>> CountIds(

@@ -39,7 +39,7 @@ public class Day01Test
         );
 
         // Assert
-        actual.Should().Be("186276");
+        actual.Should().Be(186276);
     }
 
     [Fact]
@@ -52,6 +52,6 @@ public class Day01Test
         );
 
         // Assert
-        actual.Should().Be("193050");
+        actual.Should().Be(193050);
     }
 }

@@ -2,16 +2,16 @@ using System.Diagnostics;
 
 namespace AdventOfCode;
 
-public interface ISolution
+public interface ISolution<TResult>
 {
-    static abstract Task<string> Part1(TextReader reader, CancellationToken cancellation);
-    static abstract Task<string> Part2(TextReader reader, CancellationToken cancellation);
+    static abstract Task<TResult> Part1(TextReader reader, CancellationToken cancellation);
+    static abstract Task<TResult> Part2(TextReader reader, CancellationToken cancellation);
 }
 
 public static class SolutionExtensions
 {
-    extension<TSolution>(TSolution)
-        where TSolution : ISolution
+    extension<TSolution, TResult>(TSolution)
+        where TSolution : ISolution<TResult>
     {
         public static async Task Run(CancellationToken cancellationToken)
         {

@@ -5,18 +5,18 @@ namespace AdventOfCode;
 public class Day04Test
 {
     [Theory]
-    [InlineData("o??v???y", "5")]
-    [InlineData("??bg?v??", "4")]
-    [InlineData("??b?????", "1")]
+    [InlineData("o??v???y", 5)]
+    [InlineData("??bg?v??", 4)]
+    [InlineData("??b?????", 1)]
     [InlineData(
         """
         o??v???y
         ??bg?v??
         ??b?????
         """,
-        "10"
+        10
     )]
-    public async Task Part1(string input, string expected)
+    public async Task Part1(string input, int expected)
     {
         // Act
         var actual = await Day04.Part1(
@@ -46,9 +46,9 @@ public class Day04Test
         ?????
         ?r??v?r
         """,
-        "16"
+        16
     )]
-    public async Task Part2(string input, string expected)
+    public async Task Part2(string input, int expected)
     {
         // Act
         var actual = await Day04.Part2(

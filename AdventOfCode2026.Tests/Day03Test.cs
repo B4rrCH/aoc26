@@ -71,7 +71,7 @@ public class Day03Test
         );
 
         // Assert
-        actual.Should().Be(expected.ToString());
+        actual.Should().Be(expected);
     }
 
     [Theory]
@@ -145,6 +145,6 @@ public class Day03Test
         );
 
         // Assert
-        actual.Should().Be(expected.ToString());
+        actual.Should().Be(expected);
     }
 }
