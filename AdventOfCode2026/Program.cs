@@ -14,3 +14,4 @@ await Day02.Run(userCancel.Token);
 await Day03.Run(userCancel.Token);
 await Day04.Run(userCancel.Token);
 await Day05.Run(userCancel.Token);
+await Day06.Run(userCancel.Token);
