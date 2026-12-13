@@ -11,4 +11,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  <PropertyGroup>
+    <Features>runtime-async=on</Features>
+  </PropertyGroup>
 </Project>
