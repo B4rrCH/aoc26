@@ -2,7 +2,7 @@ using System.Buffers;
 
 namespace AdventOfCode.Solutions;
 
-public class Day05 : ISolution<int>
+public class Day05 : ISolution<Day05, int>
 {
     private static readonly SearchValues<char> OperationSeparators = SearchValues.Create(
         ' ',
@@ -10,7 +10,7 @@ public class Day05 : ISolution<int>
         ']'
     );
 
-    public static async Task<int> Part1(TextReader reader, CancellationToken cancellation)
+    public static async ValueTask<int> Part1(TextReader reader, CancellationToken cancellation)
     {
         var operations = await ParseOperations(reader, cancellation);
 
@@ -24,7 +24,7 @@ public class Day05 : ISolution<int>
         return seen.Sum();
     }
 
-    public static async Task<int> Part2(TextReader reader, CancellationToken cancellation)
+    public static async ValueTask<int> Part2(TextReader reader, CancellationToken cancellation)
     {
         var operations = await ParseOperations(reader, cancellation);
 
@@ -44,7 +44,7 @@ public class Day05 : ISolution<int>
         }
     }
 
-    private static async Task<List<Operation>> ParseOperations(
+    private static async ValueTask<List<Operation>> ParseOperations(
         TextReader reader,
         CancellationToken cancellation
     )

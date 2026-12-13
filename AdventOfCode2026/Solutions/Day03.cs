@@ -3,9 +3,9 @@ using System.Diagnostics;
 
 namespace AdventOfCode.Solutions;
 
-public abstract class Day03 : ISolution<int>
+public abstract class Day03 : ISolution<Day03, int>
 {
-    public static async Task<int> Part1(TextReader reader, CancellationToken cancellation)
+    public static async ValueTask<int> Part1(TextReader reader, CancellationToken cancellation)
     {
         var map = await reader
             .ReadLinesAsync()
@@ -49,7 +49,7 @@ public abstract class Day03 : ISolution<int>
         return squares;
     }
 
-    public static async Task<int> Part2(TextReader reader, CancellationToken cancellation)
+    public static async ValueTask<int> Part2(TextReader reader, CancellationToken cancellation)
     {
         var map = await reader
             .ReadLinesAsync()

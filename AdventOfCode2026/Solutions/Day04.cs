@@ -2,9 +2,9 @@ using System.Text;
 
 namespace AdventOfCode.Solutions;
 
-public class Day04 : ISolution<int>
+public class Day04 : ISolution<Day04, int>
 {
-    public static async Task<int> Part1(TextReader reader, CancellationToken cancellation)
+    public static async ValueTask<int> Part1(TextReader reader, CancellationToken cancellation)
     {
         var sum = await reader
             .ReadLinesAsync()
@@ -13,7 +13,7 @@ public class Day04 : ISolution<int>
         return sum;
     }
 
-    public static async Task<int> Part2(TextReader reader, CancellationToken cancellation)
+    public static async ValueTask<int> Part2(TextReader reader, CancellationToken cancellation)
     {
         var allLines = await reader
             .ReadLinesAsync()
